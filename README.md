@@ -17,6 +17,7 @@ Each collection is independently importable and documented in its own README.
 | `calver` | Compute CalVer versions (`YY.WW.N`) from git tags | [README](tasks/calver/README.md) |
 | `docker` | Build, lint and clean with Docker, plus Docker Compose v2 workflows | [README](tasks/docker/README.md) |
 | `dotnet` | Build and lint .NET solutions | [README](tasks/dotnet/README.md) |
+| `gitversion` | Compute SemVer versions with GitVersion 7 | [README](tasks/gitversion/README.md) |
 | `precommit` | Install, run, update and remove pre-commit hooks | [README](tasks/precommit/README.md) |
 
 ## 📋 Available tasks
@@ -47,6 +48,12 @@ Every collection also ships a hidden `check-prerequisites` task, run automatical
 | `dotnet:build` | Build a .NET solution (`--solution`, `--configuration`) |
 | `dotnet:lint` | Lint a .NET solution with `dotnet format` |
 
+### 🏷️ gitversion
+
+| Task | Description |
+| --- | --- |
+| `gitversion:semver` | Get the current SemVer version computed by GitVersion |
+
 ### 🪝 precommit
 
 | Task | Description |
@@ -67,6 +74,7 @@ includes = [
     "git::ssh://git@github.com/jterral/mise-tasks.git//tasks/calver?ref=v3.0.0",
     "git::ssh://git@github.com/jterral/mise-tasks.git//tasks/docker?ref=v2.3.7",
     "git::ssh://git@github.com/jterral/mise-tasks.git//tasks/dotnet?ref=v2.3.7",
+    "git::ssh://git@github.com/jterral/mise-tasks.git//tasks/gitversion?ref=v3.0.0",
     "git::ssh://git@github.com/jterral/mise-tasks.git//tasks/precommit?ref=v2.3.7",
 ]
 ```
@@ -81,6 +89,7 @@ mise task run calver:current
 mise task run docker:build --image my-app --tag dev
 mise task run docker:compose:lint
 mise task run dotnet:build --solution MyApp.sln --configuration Release
+mise task run gitversion:semver
 mise task run precommit:run-hook <hook>
 ```
 
@@ -106,6 +115,11 @@ tasks/
 ├── dotnet/
 │   ├── README.md
 │   └── dotnet/
+│       ├── check-prerequisites.sh
+│       └── *.sh
+├── gitversion/
+│   ├── README.md
+│   └── gitversion/
 │       ├── check-prerequisites.sh
 │       └── *.sh
 ├── precommit/
