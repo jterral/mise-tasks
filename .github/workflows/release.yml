@@ -7,34 +7,31 @@ on:
 
 permissions:
   contents: write
+  issues: write
+  pull-requests: write
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: googleapis/release-please-action@v5.0.0
+        id: release
         with:
-          fetch-depth: 0
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
 
-      - uses: gittools/actions/gitversion/setup@v4.7.0
-        with:
-          versionSpec: "6.5.1"
-
-      - uses: gittools/actions/gitversion/execute@v4.7.0
-        id: version_step
-
-      - run: |
+      - if: ${{ steps.release.outputs.release_created }}
+        run: |
           echo "## :label: Release Version" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "> **\`${{ steps.version_step.outputs.GitVersion_SemVer }}\`**" >> $GITHUB_STEP_SUMMARY
+          echo "> **\`${{ steps.release.outputs.tag_name }}\`**" >> $GITHUB_STEP_SUMMARY
 
-      - name: 🏷️ Tag release
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: "v${{ steps.version_step.outputs.GitVersion_SemVer }}"
+      - if: ${{ steps.release.outputs.release_created }}
+        uses: actions/checkout@v7
 
       - name: 🔖 Update major version tag
+        if: ${{ steps.release.outputs.release_created }}
         run: |
-          MAJOR="v${{ steps.version_step.outputs.GitVersion_Major }}"
+          MAJOR="v${{ steps.release.outputs.major }}"
           git tag -f "$MAJOR"
           git push origin "$MAJOR" --force
