@@ -2,6 +2,7 @@
 PROJECT_NAME = "mise-tasks"
 
 [tools]
+gitversion = "7.0"
 pre-commit = "4.7"
 
 [task_config]
@@ -9,5 +10,6 @@ includes = [
   "tasks/calver",
   "tasks/docker",
   "tasks/dotnet",
+  "tasks/gitversion",
   "tasks/precommit",
 ]
