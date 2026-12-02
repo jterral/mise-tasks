@@ -36,4 +36,4 @@ written in English.
 
 Follow the skills in `.claude/skills/`: `git-conventional-commit` (scope is
 mandatory), `git-branch-naming` and `git-pull-request-formatting` (use
-`.github/PULL_REQUEST_TEMPLATE.md`).
+`.github/pull_request_template.md`).
