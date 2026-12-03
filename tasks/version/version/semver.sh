@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #MISE description="Get the current SemVer version computed by GitVersion"
-#MISE depends=["gitversion:check-prerequisites"]
+#MISE depends=["version:check-gitversion"]
 #MISE quiet=true
 
 set -euo pipefail
