@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Check prerequisites for calver tasks"
+#MISE description="Check prerequisites for version tasks"
 #MISE quiet=true
 #MISE hide=true
 

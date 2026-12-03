@@ -14,21 +14,14 @@ Each collection is independently importable and documented in its own README.
 
 | Collection | Description | Docs |
 | --- | --- | --- |
-| `calver` | Compute CalVer versions (`YY.WW.N`) from git tags | [README](tasks/calver/README.md) |
 | `docker` | Build, lint and clean with Docker, plus Docker Compose v2 workflows | [README](tasks/docker/README.md) |
 | `dotnet` | Build and lint .NET solutions | [README](tasks/dotnet/README.md) |
-| `gitversion` | Compute SemVer versions with GitVersion 7 | [README](tasks/gitversion/README.md) |
 | `precommit` | Install, run, update and remove pre-commit hooks | [README](tasks/precommit/README.md) |
+| `version` | Compute CalVer versions from git tags or SemVer versions with GitVersion 7 | [README](tasks/version/README.md) |
 
 ## 📋 Available tasks
 
 Every collection also ships a hidden `check-prerequisites` task, run automatically as a dependency of the other tasks.
-
-### 🔖 calver
-
-| Task | Description |
-| --- | --- |
-| `calver:current` | Get the current version in CalVer format (`YY.WW.N`) |
 
 ### 🐳 docker
 
@@ -48,12 +41,6 @@ Every collection also ships a hidden `check-prerequisites` task, run automatical
 | `dotnet:build` | Build a .NET solution (`--solution`, `--configuration`) |
 | `dotnet:lint` | Lint a .NET solution with `dotnet format` |
 
-### 🏷️ gitversion
-
-| Task | Description |
-| --- | --- |
-| `gitversion:semver` | Get the current SemVer version computed by GitVersion |
-
 ### 🪝 precommit
 
 | Task | Description |
@@ -64,6 +51,13 @@ Every collection also ships a hidden `check-prerequisites` task, run automatical
 | `precommit:update` | Update hooks to their latest versions |
 | `precommit:uninstall` | Uninstall all pre-commit hooks |
 
+### 🏷️ version
+
+| Task | Description |
+| --- | --- |
+| `version:calver` | Get the current version in CalVer format (`YY.WW.N`) |
+| `version:semver` | Get the current SemVer version computed by GitVersion (requires GitVersion 7) |
+
 ## 🚀 Usage
 
 Import only the collections you need in your `mise.toml`:
@@ -71,11 +65,10 @@ Import only the collections you need in your `mise.toml`:
 ```toml
 [task_config]
 includes = [
-    "git::ssh://git@github.com/jterral/mise-tasks.git//tasks/calver?ref=v3.0.0",
     "git::ssh://git@github.com/jterral/mise-tasks.git//tasks/docker?ref=v2.3.7",
     "git::ssh://git@github.com/jterral/mise-tasks.git//tasks/dotnet?ref=v2.3.7",
-    "git::ssh://git@github.com/jterral/mise-tasks.git//tasks/gitversion?ref=v3.0.0",
     "git::ssh://git@github.com/jterral/mise-tasks.git//tasks/precommit?ref=v2.3.7",
+    "git::ssh://git@github.com/jterral/mise-tasks.git//tasks/version?ref=v4.0.0",
 ]
 ```
 
@@ -85,12 +78,12 @@ Tasks are automatically namespaced by collection:
 
 ```bash
 mise tasks ls                                   # list available tasks
-mise task run calver:current
 mise task run docker:build --image my-app --tag dev
 mise task run docker:compose:lint
 mise task run dotnet:build --solution MyApp.sln --configuration Release
-mise task run gitversion:semver
 mise task run precommit:run-hook <hook>
+mise task run version:calver
+mise task run version:semver
 ```
 
 For details, see the official mise docs: <https://mise.jdx.dev/tasks/>
@@ -99,11 +92,6 @@ For details, see the official mise docs: <https://mise.jdx.dev/tasks/>
 
 ```txt
 tasks/
-├── calver/
-│   ├── README.md
-│   └── calver/
-│       ├── check-prerequisites.sh
-│       └── *.sh
 ├── docker/
 │   ├── README.md
 │   └── docker/
@@ -117,20 +105,20 @@ tasks/
 │   └── dotnet/
 │       ├── check-prerequisites.sh
 │       └── *.sh
-├── gitversion/
-│   ├── README.md
-│   └── gitversion/
-│       ├── check-prerequisites.sh
-│       └── *.sh
 ├── precommit/
 │   ├── README.md
 │   └── precommit/
 │       ├── check-prerequisites.sh
 │       └── *.sh
+├── version/
+│   ├── README.md
+│   └── version/
+│       ├── check-prerequisites.sh
+│       └── *.sh
 └── ...
 ```
 
-The nested folder (e.g., `calver/calver/`) namespaces tasks by the parent folder name (e.g., `calver:current`). Task metadata (description, dependencies, flags) lives in `#MISE` and `#USAGE` comments at the top of each script.
+The nested folder (e.g., `version/version/`) namespaces tasks by the parent folder name (e.g., `version:calver`). Task metadata (description, dependencies, flags) lives in `#MISE` and `#USAGE` comments at the top of each script.
 
 ## 🤝 Contributing
 

@@ -7,9 +7,8 @@ pre-commit = "4.7"
 
 [task_config]
 includes = [
-  "tasks/calver",
   "tasks/docker",
   "tasks/dotnet",
-  "tasks/gitversion",
   "tasks/precommit",
+  "tasks/version",
 ]
