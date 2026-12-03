@@ -65,9 +65,9 @@ Import only the collections you need in your `mise.toml`:
 ```toml
 [task_config]
 includes = [
-    "git::https://github.com/jterral/mise-tasks.git//tasks/docker?ref=v2.3.7",
-    "git::https://github.com/jterral/mise-tasks.git//tasks/dotnet?ref=v2.3.7",
-    "git::https://github.com/jterral/mise-tasks.git//tasks/precommit?ref=v2.3.7",
+    "git::https://github.com/jterral/mise-tasks.git//tasks/docker?ref=v4.0.0",
+    "git::https://github.com/jterral/mise-tasks.git//tasks/dotnet?ref=v4.0.0",
+    "git::https://github.com/jterral/mise-tasks.git//tasks/precommit?ref=v4.0.0",
     "git::https://github.com/jterral/mise-tasks.git//tasks/version?ref=v4.0.0",
 ]
 ```
