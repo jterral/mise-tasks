@@ -21,9 +21,10 @@ from git tags, or [SemVer](https://semver.org/) with
 - `version:semver` - Get the current SemVer version computed by GitVersion
 
 For `version:calver`, `YY` is the two-digit ISO year, `WW` the ISO week number
-without leading zero and `N` the number of existing tags matching `YY.WW.*`.
-The first version of a week is `YY.WW.0`, e.g. `27.1.0` for the first week of
-2027. The ISO year can differ from the calendar year around January 1st: on
+without leading zero and `N` the highest existing numeric patch among the tags
+matching `YY.WW.*`, plus one (tags with a non-numeric patch are ignored), so a
+deleted tag never causes a collision. The first version of a week is
+`YY.WW.0`, e.g. `27.1.0` for the first week of 2027. The ISO year can differ from the calendar year around January 1st: on
 2027-01-01, which belongs to ISO week 53 of 2026, the version is `26.53.N`.
 
 ## Including in Your Project
