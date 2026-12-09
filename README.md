@@ -47,7 +47,7 @@ Every collection also ships a hidden `check-prerequisites` task, run automatical
 | Task | Description |
 | --- | --- |
 | `github-runner:create-user` | Create a dedicated unprivileged user (`--user`, `--groups`) |
-| `github-runner:install` | Download, verify, extract to `/opt/action-runners/<repo>` and register a runner (`--repo`, `--user`, `--dir`, `--runner-version`, `--name`, `--labels`) |
+| `github-runner:install` | Download, verify, extract to `/opt/action-runners/<owner>/<repo>` and register a runner (`--repo`, `--user`, `--dir`, `--runner-version`, `--name`, `--labels`) |
 | `github-runner:start` | Install and start the runner as a systemd service enabled at boot (`--repo`, `--user`, `--dir`) |
 | `github-runner:uninstall` | Stop the service, unregister the runner and delete its directory (asks for confirmation) |
 

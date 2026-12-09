@@ -27,7 +27,7 @@ fail() {
 [[ "$BASE_DIR" == /* ]] || fail "--dir must be an absolute path"
 id "$RUNNER_USER" &> /dev/null || fail "User '$RUNNER_USER' does not exist"
 
-RUNNER_DIR="${BASE_DIR%/}/${REPO#*/}"
+RUNNER_DIR="${BASE_DIR%/}/${REPO}"
 "${SUDO[@]}" test -d "$RUNNER_DIR" || { echo "ℹ️  $RUNNER_DIR does not exist, nothing to do"; exit 0; }
 
 if "${SUDO[@]}" test -f "$RUNNER_DIR/.service"; then
@@ -49,4 +49,6 @@ if "${SUDO[@]}" test -f "$RUNNER_DIR/.runner"; then
 fi
 
 "${SUDO[@]}" rm -rf -- "$RUNNER_DIR"
+# Drop the <owner> directory if it is now empty
+"${SUDO[@]}" rmdir --ignore-fail-on-non-empty -- "$(dirname "$RUNNER_DIR")"
 echo "✅ Runner for ${REPO} removed"

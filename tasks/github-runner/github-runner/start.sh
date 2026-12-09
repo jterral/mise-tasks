@@ -26,7 +26,7 @@ fail() {
 [[ "$RUNNER_USER" != "root" ]] || fail "Refusing to run the runner as root"
 id "$RUNNER_USER" &> /dev/null || fail "User '$RUNNER_USER' does not exist"
 
-RUNNER_DIR="${BASE_DIR%/}/${REPO#*/}"
+RUNNER_DIR="${BASE_DIR%/}/${REPO}"
 "${SUDO[@]}" test -f "$RUNNER_DIR/.runner" || fail "No configured runner in $RUNNER_DIR (run github-runner:install)"
 
 if ! "${SUDO[@]}" test -f "$RUNNER_DIR/.service"; then

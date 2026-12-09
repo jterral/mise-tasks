@@ -111,7 +111,7 @@ download_runner() {
 main() {
     validate_inputs
     local repo_name="${REPO#*/}"
-    RUNNER_DIR="${BASE_DIR%/}/${repo_name}"
+    RUNNER_DIR="${BASE_DIR%/}/${REPO}"
     [[ -n "$RUNNER_NAME" ]] || RUNNER_NAME="$(hostname -s)-${repo_name}"
 
     if "${SUDO[@]}" test -f "$RUNNER_DIR/.runner"; then
@@ -125,7 +125,7 @@ main() {
     local token
     token="$(get_token)"
 
-    "${SUDO[@]}" install -d -m 755 "$BASE_DIR"
+    "${SUDO[@]}" install -d -m 755 "$BASE_DIR" "$(dirname "$RUNNER_DIR")"
     "${SUDO[@]}" install -d -o "$RUNNER_USER" -g "$RUNNER_USER" -m 750 "$RUNNER_DIR"
     if ! "${SUDO[@]}" test -x "$RUNNER_DIR/config.sh"; then
         download_runner
