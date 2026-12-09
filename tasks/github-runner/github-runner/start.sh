@@ -3,7 +3,7 @@
 #MISE depends=["github-runner:check-prerequisites"]
 #USAGE flag "--repo <owner/repo>" help="Repository the runner is registered to"
 #USAGE flag "--user <user>" help="User the service runs as (default: github-runner)" default="github-runner"
-#USAGE flag "--dir <base_dir>" help="Base directory (default: /opt/action-runners)" default="/opt/action-runners"
+#USAGE flag "--dir <base_dir>" help="Base directory (default: /opt/actions-runners)" default="/opt/actions-runners"
 
 # The service is managed by the runner's own svc.sh: root is only needed to
 # write the unit, the runner process itself runs as the dedicated user.
@@ -15,7 +15,7 @@ PATH="$PATH:/usr/sbin:/sbin"
 
 REPO="${usage_repo?}"
 RUNNER_USER="${usage_user:-github-runner}"
-BASE_DIR="${usage_dir:-/opt/action-runners}"
+BASE_DIR="${usage_dir:-/opt/actions-runners}"
 
 SUDO=()
 [[ $EUID -eq 0 ]] || SUDO=(sudo)

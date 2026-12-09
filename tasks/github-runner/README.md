@@ -19,7 +19,7 @@ The token is never logged and never passed on a command line.
 
 - `github-runner:check-prerequisites` - Verify that the host has the required tools
 - `github-runner:create-user` - Create a dedicated unprivileged user (`--user`, `--groups`)
-- `github-runner:install` - Download the latest runner, verify its checksum, extract it to `/opt/action-runners/<owner>/<repo>` and register it (`--repo`, `--user`, `--dir`, `--runner-version`, `--name`, `--labels`)
+- `github-runner:install` - Download the latest runner, verify its checksum, extract it to `/opt/actions-runners/<owner>/<repo>` and register it (`--repo`, `--user`, `--dir`, `--runner-version`, `--name`, `--labels`)
 - `github-runner:start` - Install and start the systemd service, enabled at boot (`--repo`, `--user`, `--dir`)
 - `github-runner:uninstall` - Stop the service, unregister the runner and delete its directory (`--repo`, `--user`, `--dir`)
 
@@ -53,5 +53,5 @@ All tasks are idempotent: re-running them on an existing user, runner or service
 - **Public repositories.** Pull requests from forks can run code on your host. `install` warns when the repository is public; restrict fork workflows in the repository settings, or prefer private repositories.
 - **Isolation.** A runner shares the host with whatever else runs there. Do not give the user `sudo`, and be careful with `--groups docker`: it is equivalent to root access.
 - **Integrity.** The downloaded archive is checked against the SHA-256 published in the runner release notes.
-- **Directory layout.** One runner per repository, in `<dir>/<owner>/<repo>` (default `/opt/action-runners/<owner>/<repo>`). The runner keeps itself up to date after registration.
+- **Directory layout.** One runner per repository, in `<dir>/<owner>/<repo>` (default `/opt/actions-runners/<owner>/<repo>`). The runner keeps itself up to date after registration.
 - `uninstall` keeps the user; remove it with `userdel -r <user>` if it is no longer needed.

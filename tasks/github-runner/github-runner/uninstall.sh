@@ -4,7 +4,7 @@
 #MISE confirm="This will unregister the runner and delete its directory. Are you sure you want to continue?"
 #USAGE flag "--repo <owner/repo>" help="Repository the runner is registered to"
 #USAGE flag "--user <user>" help="User that owns the runner (default: github-runner)" default="github-runner"
-#USAGE flag "--dir <base_dir>" help="Base directory (default: /opt/action-runners)" default="/opt/action-runners"
+#USAGE flag "--dir <base_dir>" help="Base directory (default: /opt/actions-runners)" default="/opt/actions-runners"
 
 # Removal token: GITHUB_RUNNER_TOKEN (a removal token), otherwise fetched with
 # the `gh` CLI. The user itself is kept: remove it with `userdel` if unused.
@@ -16,7 +16,7 @@ PATH="$PATH:/usr/sbin:/sbin"
 
 REPO="${usage_repo?}"
 RUNNER_USER="${usage_user:-github-runner}"
-BASE_DIR="${usage_dir:-/opt/action-runners}"
+BASE_DIR="${usage_dir:-/opt/actions-runners}"
 
 SUDO=()
 [[ $EUID -eq 0 ]] || SUDO=(sudo)

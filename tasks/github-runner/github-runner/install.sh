@@ -3,7 +3,7 @@
 #MISE depends=["github-runner:check-prerequisites"]
 #USAGE flag "--repo <owner/repo>" help="Repository the runner is registered to"
 #USAGE flag "--user <user>" help="User that owns and runs the runner (default: github-runner)" default="github-runner"
-#USAGE flag "--dir <base_dir>" help="Base directory (default: /opt/action-runners)" default="/opt/action-runners"
+#USAGE flag "--dir <base_dir>" help="Base directory (default: /opt/actions-runners)" default="/opt/actions-runners"
 #USAGE flag "--runner-version <version>" help="Runner version without the leading v (default: latest)" default="latest"
 #USAGE flag "--name <runner_name>" help="Runner name (default: <hostname>-<repo>)" default=""
 #USAGE flag "--labels <labels>" help="Comma-separated extra labels" default=""
@@ -19,7 +19,7 @@ PATH="$PATH:/usr/sbin:/sbin"
 
 REPO="${usage_repo?}"
 RUNNER_USER="${usage_user:-github-runner}"
-BASE_DIR="${usage_dir:-/opt/action-runners}"
+BASE_DIR="${usage_dir:-/opt/actions-runners}"
 RUNNER_VERSION="${usage_runner_version:-latest}"
 RUNNER_NAME="${usage_name:-}"
 LABELS="${usage_labels:-}"
