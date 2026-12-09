@@ -27,7 +27,7 @@ printf '%-40s %-18s %-10s %s\n' "REPOSITORY" "RUNNER" "SERVICE" "USER"
 for file in "${runners[@]}"; do
     dir="$(dirname "$file")"
     repo="${dir#"${BASE_DIR%/}"/}"
-    name="$("${SUDO[@]}" jq -r '.agentName // "?"' "$file" 2> /dev/null || echo "?")"
+    name="$("${SUDO[@]}" cat "$file" 2> /dev/null | jq -r ".agentName // \"?\"" 2> /dev/null || echo "?")"
     owner_user="$("${SUDO[@]}" stat -c '%U' "$dir")"
 
     if unit="$("${SUDO[@]}" cat "$dir/.service" 2> /dev/null)"; then
