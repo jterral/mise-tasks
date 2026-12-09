@@ -5,6 +5,9 @@
 
 set -euo pipefail
 
+# runuser and useradd live in sbin, which is not in a regular user PATH
+PATH="$PATH:/usr/sbin:/sbin"
+
 if [[ "$(uname -s)" != "Linux" ]]; then
     echo "❌ github-runner tasks only support Linux hosts"
     exit 1

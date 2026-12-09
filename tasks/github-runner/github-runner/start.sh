@@ -10,6 +10,9 @@
 
 set -euo pipefail
 
+# runuser and useradd live in sbin, which is not in a regular user PATH
+PATH="$PATH:/usr/sbin:/sbin"
+
 REPO="${usage_repo?}"
 RUNNER_USER="${usage_user:-github-runner}"
 BASE_DIR="${usage_dir:-/opt/action-runners}"

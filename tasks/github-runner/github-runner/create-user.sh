@@ -6,6 +6,9 @@
 
 set -euo pipefail
 
+# runuser and useradd live in sbin, which is not in a regular user PATH
+PATH="$PATH:/usr/sbin:/sbin"
+
 RUNNER_USER="${usage_user:-github-runner}"
 EXTRA_GROUPS="${usage_groups:-}"
 
