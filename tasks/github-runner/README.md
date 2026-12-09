@@ -21,6 +21,7 @@ The token is never logged and never passed on a command line.
 - `github-runner:create-user` - Create a dedicated unprivileged user (`--user`, `--groups`)
 - `github-runner:install` - Download the latest runner, verify its checksum, extract it to `/opt/actions-runners/<owner>/<repo>` and register it (`--repo`, `--user`, `--dir`, `--runner-version`, `--name`, `--labels`)
 - `github-runner:start` - Install and start the systemd service, enabled at boot (`--repo`, `--user`, `--dir`)
+- `github-runner:list` - List installed runners with their service state (`--dir`)
 - `github-runner:uninstall` - Stop the service, unregister the runner and delete its directory (`--repo`, `--user`, `--dir`)
 
 ## Including in Your Project
@@ -42,6 +43,7 @@ mise task run github-runner:start --repo owner/repo
 # Pin a runner version, or use a token instead of gh
 GITHUB_RUNNER_TOKEN=<token> mise task run github-runner:install --repo owner/repo --runner-version 2.329.0
 
+mise task run github-runner:list
 mise task run github-runner:uninstall --repo owner/repo
 ```
 
