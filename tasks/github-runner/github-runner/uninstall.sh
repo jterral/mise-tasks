@@ -48,7 +48,7 @@ if "${SUDO[@]}" test -f "$RUNNER_DIR/.runner"; then
     pre=()
     [[ $EUID -eq 0 ]] || pre=(sudo --preserve-env=ACTIONS_RUNNER_INPUT_TOKEN)
     ACTIONS_RUNNER_INPUT_TOKEN="$token" "${pre[@]}" runuser -u "$RUNNER_USER" -- \
-        bash -c 'cd "$1" && export HOME="$2" && exec ./config.sh remove --unattended' _ "$RUNNER_DIR" "$home"
+        bash -c 'cd "$1" && export HOME="$2" && exec ./config.sh remove' _ "$RUNNER_DIR" "$home"
 fi
 
 "${SUDO[@]}" rm -rf -- "$RUNNER_DIR"
