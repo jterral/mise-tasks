@@ -14,4 +14,4 @@ permissions:
 
 jobs:
   pr-lint:
-    uses: jterral/github-workflows/.github/workflows/pr-lint.yml@main
+    uses: jterral/github-workflows/.github/workflows/pr-lint.yml@v1
