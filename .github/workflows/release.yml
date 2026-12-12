@@ -11,5 +11,4 @@ jobs:
       contents: write
     uses: jterral/github-workflows/.github/workflows/release.yml@main
     with:
-      versioning: semver
       move_major_tag: true
