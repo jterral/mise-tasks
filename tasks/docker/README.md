@@ -12,6 +12,7 @@ Tasks for common Docker workflows using Docker CLI and Docker Compose v2.
 
 - `docker:check-prerequisites` - Verify that Docker CLI and Docker Compose v2 are available
 - `docker:build` - Build a Docker image
+- `docker:clean` - Remove dangling Docker images (`docker image prune -f`)
 - `docker:prune` - Aggressively clean unused Docker resources (asks for confirmation)
 - `docker:lint` - Lint a Dockerfile using `docker build --check`
 - `docker:compose:up` - Start services with `docker compose up -d`
@@ -36,6 +37,7 @@ When imported via the main repository:
 ```bash
 mise task run docker:build --image my-app --tag dev
 mise task run docker:lint --file Dockerfile
+mise task run docker:clean
 mise task run docker:prune
 mise task run docker:compose:up --file docker-compose.yml
 mise task run docker:compose:down

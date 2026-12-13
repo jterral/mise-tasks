@@ -30,6 +30,7 @@ Every collection also ships a hidden `check-prerequisites` task, run automatical
 | --- | --- |
 | `docker:build` | Build a Docker image (`--image`, `--tag`, `--file`, `--context`) |
 | `docker:lint` | Lint a Dockerfile with `docker build --check` |
+| `docker:clean` | Remove dangling Docker images (`docker image prune -f`) |
 | `docker:prune` | Aggressively clean unused images, containers, networks and volumes (asks for confirmation) |
 | `docker:compose:up` | Start services with `docker compose up -d` |
 | `docker:compose:down` | Stop services with `docker compose down` |
