@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #MISE description="Run prek hook"
-#MISE depends=["prek:check-prerequisites"]
+#MISE depends=["precommit:check-prerequisites"]
 #USAGE arg "<hook>" help="Name of the prek hook to run"
 
 set -euo pipefail

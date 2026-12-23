@@ -17,7 +17,7 @@ Each collection is independently importable and documented in its own README.
 | `docker` | Build, lint and clean with Docker, plus Docker Compose v2 workflows | [README](tasks/docker/README.md) |
 | `dotnet` | Build and lint .NET solutions | [README](tasks/dotnet/README.md) |
 | `github-runner` | Install and manage a self-hosted GitHub Actions runner as a non-root systemd service | [README](tasks/github-runner/README.md) |
-| `prek` | Install, run, update and remove git hooks with prek | [README](tasks/prek/README.md) |
+| `precommit` | Install, run, update and remove git hooks with prek | [README](tasks/precommit/README.md) |
 | `version` | Compute CalVer versions from git tags or SemVer versions with GitVersion 7 | [README](tasks/version/README.md) |
 
 ## 📋 Available tasks
@@ -53,15 +53,15 @@ Every collection also ships a hidden `check-prerequisites` task, run automatical
 | `github-runner:list` | List installed runners with their service state (`--dir`) |
 | `github-runner:uninstall` | Stop the service, unregister the runner and delete its directory (asks for confirmation) |
 
-### 🪝 prek
+### 🪝 precommit
 
 | Task | Description |
 | --- | --- |
-| `prek:install` | Install git hooks |
-| `prek:run-all` | Run all hooks |
-| `prek:run-hook` | Run a single hook (`<hook>`) |
-| `prek:update` | Update hooks to their latest versions |
-| `prek:uninstall` | Uninstall all git hooks |
+| `precommit:install` | Install git hooks |
+| `precommit:run-all` | Run all hooks |
+| `precommit:run-hook` | Run a single hook (`<hook>`) |
+| `precommit:update` | Update hooks to their latest versions |
+| `precommit:uninstall` | Uninstall all git hooks |
 
 ### 🏷️ version
 
@@ -80,7 +80,7 @@ includes = [
     "git::https://github.com/jterral/mise-tasks.git//tasks/docker?ref=v4.0.0",
     "git::https://github.com/jterral/mise-tasks.git//tasks/dotnet?ref=v4.0.0",
     "git::https://github.com/jterral/mise-tasks.git//tasks/github-runner?ref=v4.0.0",
-    "git::https://github.com/jterral/mise-tasks.git//tasks/prek?ref=v4.0.0",
+    "git::https://github.com/jterral/mise-tasks.git//tasks/precommit?ref=v4.0.0",
     "git::https://github.com/jterral/mise-tasks.git//tasks/version?ref=v4.0.0",
 ]
 ```
@@ -95,7 +95,7 @@ mise task run docker:build --image my-app --tag dev
 mise task run docker:compose:lint
 mise task run dotnet:build --solution MyApp.sln --configuration Release
 mise task run github-runner:install --repo owner/repo
-mise task run prek:run-hook <hook>
+mise task run precommit:run-hook <hook>
 mise task run version:calver
 mise task run version:semver
 ```
@@ -124,9 +124,9 @@ tasks/
 │   └── github-runner/
 │       ├── check-prerequisites.sh
 │       └── *.sh
-├── prek/
+├── precommit/
 │   ├── README.md
-│   └── prek/
+│   └── precommit/
 │       ├── check-prerequisites.sh
 │       └── *.sh
 ├── version/

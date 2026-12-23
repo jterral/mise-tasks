@@ -11,6 +11,6 @@ includes = [
   "tasks/docker",
   "tasks/dotnet",
   "tasks/github-runner",
-  "tasks/prek",
+  "tasks/precommit",
   "tasks/version",
 ]
