@@ -9,6 +9,9 @@ keeps the historical `precommit` name, as it manages the `.pre-commit-config.yam
 - prek must be installed (`mise use prek`, `uv tool install prek` or see the [installation docs](https://prek.j178.dev/installation/))
 - A `.pre-commit-config.yaml` file must exist in the repository root (prek reads the same format as pre-commit)
 
+> **Migrating from pre-commit:** the tasks now call `prek` instead of `pre-commit`.
+> Replace `pre-commit` with `prek` in the `[tools]` section of your `mise.toml`.
+
 ## Available Tasks
 
 - `precommit:check-prerequisites` - Verify that prek is properly installed
