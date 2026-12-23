@@ -29,7 +29,7 @@ The token is never logged and never passed on a command line.
 ```toml
 [task_config]
 includes = [
-    "git::https://github.com/jterral/mise-tasks.git//tasks/github-runner?ref=v4.0.0",
+    "git::https://github.com/jterral/mise-tasks.git//tasks/github-runner?ref=v4",
 ]
 ```
 
