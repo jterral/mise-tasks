@@ -4,13 +4,13 @@ PROJECT_NAME = "mise-tasks"
 [tools]
 gitversion = "7.0"
 jq = "1.8"
-pre-commit = "4.7"
+prek = "0.6"
 
 [task_config]
 includes = [
   "tasks/docker",
   "tasks/dotnet",
   "tasks/github-runner",
-  "tasks/precommit",
+  "tasks/prek",
   "tasks/version",
 ]

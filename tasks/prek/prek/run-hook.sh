@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Run prek hook"
+#MISE depends=["prek:check-prerequisites"]
+#USAGE arg "<hook>" help="Name of the prek hook to run"
+
+set -euo pipefail
+
+HOOK_NAME="${usage_hook:?}"
+
+prek run "$HOOK_NAME" --all-files
