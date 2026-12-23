@@ -4,4 +4,4 @@
 
 set -euo pipefail
 
-prek auto-update
+prek update
