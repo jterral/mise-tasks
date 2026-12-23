@@ -12,10 +12,6 @@ on:
 permissions:
   pull-requests: read
 
-concurrency:
-  group: pr-lint-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
 jobs:
   pr-lint:
     uses: jterral/github-workflows/.github/workflows/pr-lint.yml@v1
