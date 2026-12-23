@@ -2,6 +2,7 @@
 #MISE description="Run prek hook"
 #MISE depends=["precommit:check-prerequisites"]
 #USAGE arg "<hook>" help="Name of the prek hook to run"
+#MISE quiet=true
 
 set -euo pipefail
 
