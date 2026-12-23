@@ -6,7 +6,7 @@ description: Conventional Commits format for commit messages, including scope an
 ## Prerequisites
 
 - **Git**: Must be installed and configured with `user.name` and `user.email`
-- **Pre-commit hooks** *(optional)*: If `.pre-commit-config.yaml` exists, hooks will enforce the type list automatically
+- **Git hooks** *(optional)*: If `.pre-commit-config.yaml` exists, prek hooks will enforce the type list automatically
 
 ## Format
 

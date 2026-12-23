@@ -38,7 +38,7 @@ gitversion = "7.0"
 
 [task_config]
 includes = [
-    "git::https://github.com/jterral/mise-tasks.git//tasks/version?ref=v4.0.0",
+    "git::https://github.com/jterral/mise-tasks.git//tasks/version?ref=v4",
 ]
 ```
 

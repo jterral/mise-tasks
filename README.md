@@ -17,7 +17,7 @@ Each collection is independently importable and documented in its own README.
 | `docker` | Build, lint and clean with Docker, plus Docker Compose v2 workflows | [README](tasks/docker/README.md) |
 | `dotnet` | Build and lint .NET solutions | [README](tasks/dotnet/README.md) |
 | `github-runner` | Install and manage a self-hosted GitHub Actions runner as a non-root systemd service | [README](tasks/github-runner/README.md) |
-| `precommit` | Install, run, update and remove pre-commit hooks | [README](tasks/precommit/README.md) |
+| `precommit` | Install, run, update and remove git hooks with prek | [README](tasks/precommit/README.md) |
 | `version` | Compute CalVer versions from git tags or SemVer versions with GitVersion 7 | [README](tasks/version/README.md) |
 
 ## 📋 Available tasks
@@ -57,11 +57,11 @@ Every collection also ships a hidden `check-prerequisites` task, run automatical
 
 | Task | Description |
 | --- | --- |
-| `precommit:install` | Install pre-commit hooks |
-| `precommit:run-all` | Run all pre-commit hooks |
+| `precommit:install` | Install git hooks |
+| `precommit:run-all` | Run all hooks |
 | `precommit:run-hook` | Run a single hook (`<hook>`) |
 | `precommit:update` | Update hooks to their latest versions |
-| `precommit:uninstall` | Uninstall all pre-commit hooks |
+| `precommit:uninstall` | Uninstall all git hooks |
 
 ### 🏷️ version
 
@@ -77,11 +77,11 @@ Import only the collections you need in your `mise.toml`:
 ```toml
 [task_config]
 includes = [
-    "git::https://github.com/jterral/mise-tasks.git//tasks/docker?ref=v4.0.0",
-    "git::https://github.com/jterral/mise-tasks.git//tasks/dotnet?ref=v4.0.0",
-    "git::https://github.com/jterral/mise-tasks.git//tasks/github-runner?ref=v4.0.0",
-    "git::https://github.com/jterral/mise-tasks.git//tasks/precommit?ref=v4.0.0",
-    "git::https://github.com/jterral/mise-tasks.git//tasks/version?ref=v4.0.0",
+    "git::https://github.com/jterral/mise-tasks.git//tasks/docker?ref=v5",
+    "git::https://github.com/jterral/mise-tasks.git//tasks/dotnet?ref=v5",
+    "git::https://github.com/jterral/mise-tasks.git//tasks/github-runner?ref=v5",
+    "git::https://github.com/jterral/mise-tasks.git//tasks/precommit?ref=v5",
+    "git::https://github.com/jterral/mise-tasks.git//tasks/version?ref=v5",
 ]
 ```
 

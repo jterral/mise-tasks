@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-#MISE description="Run pre-commit hook"
+#MISE description="Run prek hook"
 #MISE depends=["precommit:check-prerequisites"]
-#USAGE arg "<hook>" help="Name of the pre-commit hook to run"
+#USAGE arg "<hook>" help="Name of the prek hook to run"
+#MISE quiet=true
 
 set -euo pipefail
 
 HOOK_NAME="${usage_hook:?}"
 
-pre-commit run "$HOOK_NAME" --all-files
+prek run "$HOOK_NAME" --all-files

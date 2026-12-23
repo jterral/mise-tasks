@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-#MISE description="Run all pre-commit tasks"
+#MISE description="Run all prek tasks"
 #MISE depends=["precommit:check-prerequisites"]
+#MISE quiet=true
 
 set -euo pipefail
 
-pre-commit run --all-files
+prek run --all-files
