@@ -28,7 +28,7 @@ To include these tasks in your project, add the following to your `mise.toml`:
 ```toml
 [task_config]
 includes = [
-    "git::https://github.com/jterral/mise-tasks.git//tasks/precommit?ref=v4.0.0",
+    "git::https://github.com/jterral/mise-tasks.git//tasks/precommit?ref=v5",
 ]
 ```
 
