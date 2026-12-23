@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #MISE description="Run prek hook"
-#MISE depends=["precommit:check-prerequisites"]
+#MISE depends=["pre-commit:check-prerequisites"]
 #USAGE arg "<hook>" help="Name of the prek hook to run"
 #MISE quiet=true
 

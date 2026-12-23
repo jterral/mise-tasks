@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #MISE description="Uninstall all prek hooks"
-#MISE depends=["precommit:check-prerequisites"]
+#MISE depends=["pre-commit:check-prerequisites"]
 #MISE quiet=true
 
 set -euo pipefail
