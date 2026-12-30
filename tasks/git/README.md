@@ -42,8 +42,18 @@ includes = [
 ]
 ```
 
-To run it from any folder, add this to your global mise config
-(`~/.config/mise/config.toml`) instead of a project `mise.toml`.
+To run it from any folder, add this to your global mise config instead of a
+project `mise.toml`: `~/.config/mise/config.toml`, which is
+`%USERPROFILE%\.config\mise\config.toml` on Windows.
+
+Including tasks from a `git::` source is experimental in mise, so also enable:
+
+```toml
+[settings]
+experimental = true
+```
+
+On Windows, `bash` must be available in `PATH` (for example Git Bash).
 
 ## Usage
 
