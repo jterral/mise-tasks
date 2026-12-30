@@ -31,7 +31,7 @@ are covered). Other gone branches are kept.
 Branches that were never pushed are not touched.
 
 A summary table shows the current branch, number of local branches (after the
-cleanup), result, number of stashes and details of each repository. When the task switched back to the default branch, the details say
+cleanup) and of branches on `origin`, result, number of stashes and details of each repository. When the task switched back to the default branch, the details say
 `back on <branch>`. In a terminal, results are colored (green: done, yellow:
 nothing done, red: error). Set `NO_COLOR` to disable colors.
 
