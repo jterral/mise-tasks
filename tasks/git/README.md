@@ -12,8 +12,8 @@ Tasks for keeping local git repositories up to date.
 ## Available Tasks
 
 - `git:check-prerequisites` - Verify that git and gh are available and gh is authenticated
-- `git:sync [dir]` - Pull and clean up every git repository in the direct
-  subfolders of `dir` (default: the directory where the task is run)
+- `git:sync [--directory <dir>]` - Pull and clean up every git repository in the direct
+  subfolders of `--directory` (default: the directory where the task is run)
 
 ## What `git:sync` does
 
@@ -59,5 +59,5 @@ On Windows, `bash` must be available in `PATH` (for example Git Bash).
 
 ```bash
 mise task run git:sync
-mise task run git:sync ~/workspace
+mise task run git:sync --directory ~/workspace
 ```

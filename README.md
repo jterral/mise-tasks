@@ -48,7 +48,7 @@ Every collection also ships a hidden `check-prerequisites` task, run automatical
 
 | Task | Description |
 | --- | --- |
-| `git:sync` | Pull and clean up the git repositories in the subfolders of a directory (`[dir]`) and print a summary table |
+| `git:sync` | Pull and clean up the git repositories in the subfolders of a directory (`--directory`) and print a summary table |
 
 ### 🏃 github-runner
 
@@ -102,7 +102,7 @@ mise tasks ls                                   # list available tasks
 mise task run docker:build --image my-app --tag dev
 mise task run docker:compose:lint
 mise task run dotnet:build --solution MyApp.sln --configuration Release
-mise task run git:sync ~/workspace
+mise task run git:sync --directory ~/workspace
 mise task run github-runner:install --repo owner/repo
 mise task run pre-commit:run-hook <hook>
 mise task run version:calver

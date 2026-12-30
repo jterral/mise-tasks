@@ -2,7 +2,7 @@
 #MISE description="Pull and clean up every git repository found in the subfolders of a directory"
 #MISE depends=["git:check-prerequisites"]
 #MISE quiet=true
-#USAGE arg "[dir]" help="Directory holding the repositories (default: where the task is run)"
+#USAGE flag "--directory <dir>" help="Directory holding the repositories (default: where the task is run)"
 
 # For each direct subfolder that is a git repository:
 # - uncommitted changes (untracked files included): reported, nothing is done
@@ -21,7 +21,7 @@ export GIT_TERMINAL_PROMPT=0
 
 # mise runs tasks from the config root: resolve against the caller's directory.
 cd "${MISE_ORIGINAL_CWD:-$PWD}"
-readonly TARGET="${usage_dir:-.}"
+readonly TARGET="${usage_directory:-.}"
 cd "$TARGET" 2> /dev/null || { echo "❌ Directory not found: $TARGET" >&2; exit 1; }
 
 # Result of the repository being processed
