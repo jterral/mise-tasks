@@ -151,16 +151,16 @@ for row in "${rows[@]}"; do
     ((${#result} <= w_result)) || w_result=${#result}
 done
 
-readonly FORMAT="%-${w_repo}s  %-${w_branch}s  %-5s  %-6s  %s%-${w_result}s%s  %-5s  %s\n"
+readonly FORMAT="%-${w_repo}s  %-${w_branch}s  %s%-5s%s  %s%-6s%s  %s%-${w_result}s%s  %-5s  %s\n"
 
 # Colors only in a terminal, and never when NO_COLOR is set (no-color.org)
-green="" yellow="" red="" reset=""
+green="" yellow="" red="" cyan="" reset=""
 if [[ -t 1 && -z "${NO_COLOR:-}" ]]; then
-    green=$'\e[32m' yellow=$'\e[33m' red=$'\e[31m' reset=$'\e[0m'
+    green=$'\e[32m' yellow=$'\e[33m' red=$'\e[31m' cyan=$'\e[36m' reset=$'\e[0m'
 fi
 echo
 # shellcheck disable=SC2059
-printf "$FORMAT" "REPOSITORY" "BRANCH" "LOCAL" "REMOTE" "" "RESULT" "" "STASH" "DETAILS"
+printf "$FORMAT" "REPOSITORY" "BRANCH" "" "LOCAL" "" "" "REMOTE" "" "" "RESULT" "" "STASH" "DETAILS"
 for row in "${rows[@]}"; do
     IFS='|' read -r repo branch locals remotes result stashes details <<< "$row"
     case "$result" in
@@ -168,6 +168,10 @@ for row in "${rows[@]}"; do
         error) color="$red" ;;
         *) color="$yellow" ;;
     esac
+    # More than one branch: something besides the default branch
+    local_color="" remote_color=""
+    [[ "$locals" =~ ^[0-9]+$ ]] && ((locals > 1)) && local_color="$cyan"
+    [[ "$remotes" =~ ^[0-9]+$ ]] && ((remotes > 1)) && remote_color="$cyan"
     # shellcheck disable=SC2059
-    printf "$FORMAT" "$repo" "$branch" "$locals" "$remotes" "$color" "$result" "$reset" "$stashes" "$details"
+    printf "$FORMAT" "$repo" "$branch" "$local_color" "$locals" "$reset" "$remote_color" "$remotes" "$reset" "$color" "$result" "$reset" "$stashes" "$details"
 done
