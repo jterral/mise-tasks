@@ -1,0 +1,53 @@
+# Git Tasks
+
+Tasks for keeping local git repositories up to date.
+
+## Requirements
+
+- Git 2.23 or later
+- [GitHub CLI](https://cli.github.com/) (`gh`), authenticated with `gh auth login`
+- Git credentials able to fetch without prompting (`gh auth setup-git` for HTTPS
+  remotes): the task never waits for a password
+
+## Available Tasks
+
+- `git:check-prerequisites` - Verify that git and gh are available and gh is authenticated
+- `git:sync [dir]` - Pull and clean up every git repository in the direct
+  subfolders of `dir` (default: the directory where the task is run)
+
+## What `git:sync` does
+
+| Repository state | Action |
+| --- | --- |
+| Uncommitted changes, untracked files included | Reported, nothing is done |
+| Clean, on the default branch, `main` or `master` | Fast-forward, then clean up branches |
+| Clean, on a branch deleted on `origin` | Switch to the default branch, fast-forward, clean up branches |
+| Clean, on any other branch | Reported, the branch is left as is |
+| Detached HEAD or no `origin` remote | Reported, nothing is done |
+
+The cleanup removes local branches whose remote branch is gone, when their
+commits are in the default branch or in a merged pull request (so squash merges
+are covered). Other gone branches are kept and listed as `kept (unmerged)`.
+Branches that were never pushed are not touched.
+
+A summary table shows the branch, result, number of stashes and details of each
+repository.
+
+## Including in Your Project
+
+```toml
+[task_config]
+includes = [
+    "git::https://github.com/jterral/mise-tasks.git//tasks/git?ref=v5",
+]
+```
+
+To run it from any folder, add this to your global mise config
+(`~/.config/mise/config.toml`) instead of a project `mise.toml`.
+
+## Usage
+
+```bash
+mise task run git:sync
+mise task run git:sync ~/workspace
+```

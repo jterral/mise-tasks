@@ -16,6 +16,7 @@ Each collection is independently importable and documented in its own README.
 | --- | --- | --- |
 | `docker` | Build, lint and clean with Docker, plus Docker Compose v2 workflows | [README](tasks/docker/README.md) |
 | `dotnet` | Build and lint .NET solutions | [README](tasks/dotnet/README.md) |
+| `git` | Pull and clean up all the repositories of a folder | [README](tasks/git/README.md) |
 | `github-runner` | Install and manage a self-hosted GitHub Actions runner as a non-root systemd service | [README](tasks/github-runner/README.md) |
 | `pre-commit` | Install, run, update and remove git hooks with prek | [README](tasks/pre-commit/README.md) |
 | `version` | Compute CalVer versions from git tags or SemVer versions with GitVersion 7 | [README](tasks/version/README.md) |
@@ -42,6 +43,12 @@ Every collection also ships a hidden `check-prerequisites` task, run automatical
 | --- | --- |
 | `dotnet:build` | Build a .NET solution (`--solution`, `--configuration`) |
 | `dotnet:lint` | Lint a .NET solution with `dotnet format` |
+
+### 🌿 git
+
+| Task | Description |
+| --- | --- |
+| `git:sync` | Pull and clean up the git repositories in the subfolders of a directory (`[dir]`) and print a summary table |
 
 ### 🏃 github-runner
 
@@ -79,6 +86,7 @@ Import only the collections you need in your `mise.toml`:
 includes = [
     "git::https://github.com/jterral/mise-tasks.git//tasks/docker?ref=v5",
     "git::https://github.com/jterral/mise-tasks.git//tasks/dotnet?ref=v5",
+    "git::https://github.com/jterral/mise-tasks.git//tasks/git?ref=v5",
     "git::https://github.com/jterral/mise-tasks.git//tasks/github-runner?ref=v5",
     "git::https://github.com/jterral/mise-tasks.git//tasks/pre-commit?ref=v5",
     "git::https://github.com/jterral/mise-tasks.git//tasks/version?ref=v5",
@@ -94,6 +102,7 @@ mise tasks ls                                   # list available tasks
 mise task run docker:build --image my-app --tag dev
 mise task run docker:compose:lint
 mise task run dotnet:build --solution MyApp.sln --configuration Release
+mise task run git:sync ~/workspace
 mise task run github-runner:install --repo owner/repo
 mise task run pre-commit:run-hook <hook>
 mise task run version:calver
@@ -117,6 +126,11 @@ tasks/
 ├── dotnet/
 │   ├── README.md
 │   └── dotnet/
+│       ├── check-prerequisites.sh
+│       └── *.sh
+├── git/
+│   ├── README.md
+│   └── git/
 │       ├── check-prerequisites.sh
 │       └── *.sh
 ├── github-runner/
