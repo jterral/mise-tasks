@@ -61,21 +61,17 @@ is_merged() {
 
 # clean_branches <repo> <url> <default>
 clean_branches() {
-    local name track deleted="" kept=""
+    local name track
     while IFS='|' read -r name track; do
         [[ "$track" == "[gone]" && "$name" != "$branch" && "$name" != "$3" ]] || continue
-        if is_merged "$1" "$2" "$name" "$3" && git -C "$1" branch -D "$name" &> /dev/null; then
-            deleted="${deleted:+$deleted, }$name"
-        else
-            kept="${kept:+$kept, }$name"
+        if is_merged "$1" "$2" "$name" "$3"; then
+            git -C "$1" branch -D "$name" &> /dev/null || true
         fi
     done < <(git -C "$1" for-each-ref --format='%(refname:short)|%(upstream:track)' refs/heads)
-    [[ -z "$deleted" ]] || note "deleted: $deleted"
-    [[ -z "$kept" ]] || note "kept (unmerged): $kept"
 }
 
 sync_repo() {
-    local repo="$1" url default previous="" before
+    local repo="$1" url default before
 
     branch="$(git -C "$repo" symbolic-ref --quiet --short HEAD)" || branch="(detached)"
 
@@ -94,9 +90,8 @@ sync_repo() {
     if [[ "$track" == "[gone]" ]]; then
         [[ -n "$default" ]] || { result="error"; note "default branch not found"; return; }
         git -C "$repo" switch --quiet "$default" &> /dev/null || { result="error"; note "cannot switch to $default"; return; }
-        previous="$branch"
         branch="$default"
-        note "left $previous (deleted on remote)"
+        note "back on $default"
     elif [[ "$branch" != "$default" && "$branch" != "main" && "$branch" != "master" ]]; then
         result="untouched"
         git -C "$repo" rev-parse --verify --quiet "$branch@{upstream}" > /dev/null || note "local branch, not tracked"

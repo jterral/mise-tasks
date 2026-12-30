@@ -27,11 +27,12 @@ Tasks for keeping local git repositories up to date.
 
 The cleanup removes local branches whose remote branch is gone, when their
 commits are in the default branch or in a merged pull request (so squash merges
-are covered). Other gone branches are kept and listed as `kept (unmerged)`.
+are covered). Other gone branches are kept.
 Branches that were never pushed are not touched.
 
 A summary table shows the branch, result, number of stashes and details of each
-repository.
+repository. When the task switched back to the default branch, the details say
+`back on <branch>`.
 
 ## Including in Your Project
 
