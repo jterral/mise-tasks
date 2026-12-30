@@ -123,7 +123,9 @@ for dir in */; do
     stashes="$(git -C "$repo" stash list 2> /dev/null | wc -l)" || stashes=0
     stashes=$((stashes))
     ((stashes > 0)) || stashes="-"
-    rows+=("$repo|$branch|$result|$stashes|${details:--}")
+    # Local branches, counted after the cleanup
+    branches="$(git -C "$repo" for-each-ref --format='x' refs/heads 2> /dev/null | wc -l)" || branches=0
+    rows+=("$repo|$branch|$((branches))|$result|$stashes|${details:--}")
 done
 
 if [[ ${#rows[@]} -eq 0 ]]; then
@@ -134,13 +136,13 @@ fi
 # Column widths follow the longest value
 w_repo=10 w_branch=6 w_result=10
 for row in "${rows[@]}"; do
-    IFS='|' read -r repo branch result _ <<< "$row"
+    IFS='|' read -r repo branch _ result _ <<< "$row"
     ((${#repo} <= w_repo)) || w_repo=${#repo}
     ((${#branch} <= w_branch)) || w_branch=${#branch}
     ((${#result} <= w_result)) || w_result=${#result}
 done
 
-readonly FORMAT="%-${w_repo}s  %-${w_branch}s  %s%-${w_result}s%s  %-5s  %s\n"
+readonly FORMAT="%-${w_repo}s  %-${w_branch}s  %-8s  %s%-${w_result}s%s  %-5s  %s\n"
 
 # Colors only in a terminal, and never when NO_COLOR is set (no-color.org)
 green="" yellow="" red="" reset=""
@@ -149,14 +151,14 @@ if [[ -t 1 && -z "${NO_COLOR:-}" ]]; then
 fi
 echo
 # shellcheck disable=SC2059
-printf "$FORMAT" "REPOSITORY" "BRANCH" "" "RESULT" "" "STASH" "DETAILS"
+printf "$FORMAT" "REPOSITORY" "BRANCH" "BRANCHES" "" "RESULT" "" "STASH" "DETAILS"
 for row in "${rows[@]}"; do
-    IFS='|' read -r repo branch result stashes details <<< "$row"
+    IFS='|' read -r repo branch branches result stashes details <<< "$row"
     case "$result" in
         updated | "up to date") color="$green" ;;
         error) color="$red" ;;
         *) color="$yellow" ;;
     esac
     # shellcheck disable=SC2059
-    printf "$FORMAT" "$repo" "$branch" "$color" "$result" "$reset" "$stashes" "$details"
+    printf "$FORMAT" "$repo" "$branch" "$branches" "$color" "$result" "$reset" "$stashes" "$details"
 done
