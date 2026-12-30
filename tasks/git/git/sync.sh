@@ -140,12 +140,23 @@ for row in "${rows[@]}"; do
     ((${#result} <= w_result)) || w_result=${#result}
 done
 
-readonly FORMAT="%-${w_repo}s  %-${w_branch}s  %-${w_result}s  %-5s  %s\n"
+readonly FORMAT="%-${w_repo}s  %-${w_branch}s  %s%-${w_result}s%s  %-5s  %s\n"
+
+# Colors only in a terminal, and never when NO_COLOR is set (no-color.org)
+green="" yellow="" red="" reset=""
+if [[ -t 1 && -z "${NO_COLOR:-}" ]]; then
+    green=$'\e[32m' yellow=$'\e[33m' red=$'\e[31m' reset=$'\e[0m'
+fi
 echo
 # shellcheck disable=SC2059
-printf "$FORMAT" "REPOSITORY" "BRANCH" "RESULT" "STASH" "DETAILS"
+printf "$FORMAT" "REPOSITORY" "BRANCH" "" "RESULT" "" "STASH" "DETAILS"
 for row in "${rows[@]}"; do
     IFS='|' read -r repo branch result stashes details <<< "$row"
+    case "$result" in
+        updated | "up to date") color="$green" ;;
+        error) color="$red" ;;
+        *) color="$yellow" ;;
+    esac
     # shellcheck disable=SC2059
-    printf "$FORMAT" "$repo" "$branch" "$result" "$stashes" "$details"
+    printf "$FORMAT" "$repo" "$branch" "$color" "$result" "$reset" "$stashes" "$details"
 done
