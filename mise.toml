@@ -10,6 +10,7 @@ prek = "0.6"
 includes = [
   "tasks/docker",
   "tasks/dotnet",
+  "tasks/git",
   "tasks/github-runner",
   "tasks/pre-commit",
   "tasks/version",
