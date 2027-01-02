@@ -8,8 +8,9 @@
 
 Please select options that are relevant to your changes:
 
-- [ ] 🐛 Bug fix (non-breaking change which fixes an issue)
-- [ ] ✨ New feature (non-breaking change which adds functionality)
-- [ ] ⚠️ Breaking change (fix or feature that would cause existing functionality to not work as expected)
-- [ ] 🏗️ Chore (maintenance, cleanup, tooling, deps)
-- [ ] 📚 Documentation update (if none of the other choices apply)
+- [ ] ✨ New feature (`feat`): non-breaking change which adds functionality
+- [ ] 🐛 Bug fix (`fix`): non-breaking change which fixes an issue
+- [ ] ♻️ Refactoring (`refactor`): code change which neither fixes a bug nor adds a feature
+- [ ] 🏗️ Chore (`chore`): maintenance, cleanup, tooling, deps
+- [ ] 📚 Documentation (`docs`): documentation only change
+- [ ] ⚠️ Breaking change (`!` in the title): fix or feature that would cause existing functionality to not work as expected
